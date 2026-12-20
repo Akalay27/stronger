@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { StyleSheet, FlatList, View, TouchableOpacity } from "react-native";
+import { StyleSheet, FlatList, View, TouchableOpacity, Button } from "react-native";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import SetItem from "./SetItem";
 import AddSetForm from "./AddSetForm";
 import { IconSymbol } from "../ui/IconSymbol";
 import { ExerciseWithSetsAndTypeName } from "@/app/active";
+import { AddButton } from "./AddButton";
 
 interface ExerciseItemProps {
     exercise: ExerciseWithSetsAndTypeName;
@@ -83,15 +84,11 @@ export const ExerciseItem: React.FC<ExerciseItemProps> = ({
                             </TouchableOpacity>
                         )}
                     </View>
-                    {/* {!isReorderMode && (
-                        <Button
-                            type="clear"
-                            icon={<IconSymbol name="trash" size={22} color="red" />}
-                            onPress={() => onDeleteExercise(exercise.id)}
-                            containerStyle={{ marginLeft: "auto" }}
-                            disabled={isReorderMode}
-                        />
-                    )} */}
+                    {!isReorderMode && (
+                        <TouchableOpacity onPress={() => onDeleteExercise(exercise.id)}>
+                            <IconSymbol name="trash" size={20} color="#e53935" />
+                        </TouchableOpacity>
+                    )}
                 </View>
 
                 {!isReorderMode && (
@@ -124,15 +121,11 @@ export const ExerciseItem: React.FC<ExerciseItemProps> = ({
                                 onCancel={() => setAddingSet(false)}
                             />
                         ) : (
-                            // <Button
-                            //     onPress={() => setAddingSet(true)}
-                            //     type="outline"
-                            //     icon={<IconSymbol name="plus" size={20} color="#1e88e5" />}
-                            //     iconPosition="left"
-                            //     buttonStyle={{ borderColor: "#1e88e5", marginTop: 8 }}
-                            //     titleStyle={{ color: "#1e88e5" }}
-                            // />
-                            <></>
+                            <AddButton
+                                titleText="Add Set"
+                                style={styles.addSetButton}
+                                onPress={() => setAddingSet(true)}
+                            />
                         )}
                     </>
                 )}
@@ -180,8 +173,15 @@ const styles = StyleSheet.create({
     },
     helpIcon: {
         padding: 2,
+        marginLeft: 6,
         borderRadius: 10,
         backgroundColor: "#ffffff",
+    },
+    addSetButton: {
+        marginTop: 8,
+        backgroundColor: "#1e88e5",
+        padding: 10,
+        borderRadius: 5,
     },
 });
 

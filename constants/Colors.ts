@@ -9,6 +9,7 @@ const tintColorDark = "#fff";
 export const Colors = {
     light: {
         background: "#fff",
+        secondaryBackground: "#F2F2F2",
         error: "#d85947",
         icon: "#687076",
         info: "#788B9B",
@@ -26,6 +27,7 @@ export const Colors = {
 
     dark: {
         background: "#151718",
+        secondaryBackground: "#1C1C1E",
         error: "#d85947",
         icon: "#9BA1A6",
         info: "#788B9B",

@@ -7,6 +7,7 @@ import {
     KeyboardAvoidingView,
     Alert,
     View,
+    Button,
 } from "react-native";
 import { useFocusEffect, useLocalSearchParams, router } from "expo-router";
 import { ThemedView } from "@/components/ThemedView";
@@ -34,6 +35,10 @@ import { ThemedText } from "@/components/ThemedText";
 import useElapsedTime from "@/hooks/useElapsedTime";
 import ExerciseItem from "@/components/workout/ExerciseItem";
 import { ExerciseInstructionsModal } from "@/components/workout/ExerciseInstructionsModal";
+import { IconSymbol } from "@/components/ui/IconSymbol";
+import { StartButton } from "@/components/ui/StartButton";
+import { AddButton } from "@/components/workout/AddButton";
+import { SmallButton } from "@/components/workout/SmallButton";
 
 export type ExerciseWithSetsAndTypeName = Exercise & {
     sets: WorkoutSet[];
@@ -368,7 +373,7 @@ export default function ActiveWorkoutScreen() {
             <FlatList
                 data={exercises}
                 renderItem={({ item, index }) => (
-                    <>
+                    <View style={styles.endOfListContainer}>
                         <ExerciseItem
                             exercise={item}
                             onDeleteExercise={handleDeleteExercise}
@@ -388,35 +393,28 @@ export default function ActiveWorkoutScreen() {
                             isLast={index === exercises.length - 1}
                         />
 
-                        {/* {index === exercises.length - 1 && !reorderMode && (
-                            <Button
-                                title="Add Exercise"
+                        {index === exercises.length - 1 && !reorderMode && (
+                            <SmallButton
+                                titleText="Add Exercise"
                                 onPress={handleAddExercise}
-                                icon={<IconSymbol name="plus" size={16} color="white" />}
-                                iconPosition="left"
-                                containerStyle={{ margin: 16 }}
-                                disabled={reorderMode}
-                            />
-                        )} */}
-                    </>
+                            ></SmallButton>
+                        )}
+                    </View>
                 )}
                 keyExtractor={(item) => item.id.toString()}
                 contentContainerStyle={styles.listContent}
                 ListEmptyComponent={
                     !reorderMode ? (
-                        <View>
+                        <View style={styles.endOfListContainer}>
                             <ThemedView style={styles.emptyContainer}>
-                                <ThemedText>
+                                <ThemedText style={styles.centered}>
                                     No exercises added yet. Add your first exercise below!
                                 </ThemedText>
                             </ThemedView>
-                            {/* <Button
-                                title="Add Exercise"
+                            <SmallButton
+                                titleText="Add Exercise"
                                 onPress={handleAddExercise}
-                                icon={<IconSymbol name="plus" size={16} color="white" />}
-                                iconPosition="left"
-                                containerStyle={{ margin: 16 }}
-                            /> */}
+                            ></SmallButton>
                         </View>
                     ) : null
                 }
@@ -437,8 +435,15 @@ const styles = StyleSheet.create({
         padding: 16,
     },
     emptyContainer: {
+        borderRadius: 10,
         padding: 16,
         alignItems: "center",
+        textAlign: "center",
+    },
+    endOfListContainer: {
+        flex: 1,
+        flexDirection: "column",
+        gap: 16,
     },
     workoutInfo: {
         padding: 16,

@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { StyleSheet, TextInput, View } from "react-native";
+import { Button, StyleSheet, TextInput, View } from "react-native";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
+import { AddButton } from "./AddButton";
 
 interface AddSetFormProps {
     onAddSet: (weight: string, reps: string) => void;
@@ -43,20 +44,8 @@ export const AddSetForm: React.FC<AddSetFormProps> = ({ onAddSet, onCancel }) =>
                 </ThemedView>
             </ThemedView>
             <View style={styles.addSetButtons}>
-                {/* <Button
-                    title="Cancel"
-                    onPress={onCancel}
-                    type="outline"
-                    buttonStyle={{ borderColor: "#f44336" }}
-                    titleStyle={{ color: "#f44336" }}
-                    containerStyle={{ flex: 1, marginRight: 8 }}
-                />
-                <Button
-                    title="Add Set"
-                    onPress={handleSubmit}
-                    disabled={!weight || !reps}
-                    containerStyle={{ flex: 1 }}
-                /> */}
+                <AddButton titleText="Cancel" onPress={onCancel} />
+                <Button title="Add Set" onPress={handleSubmit} disabled={!weight || !reps} />
             </View>
         </ThemedView>
     );

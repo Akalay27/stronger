@@ -2,6 +2,7 @@ import React from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { ExerciseType } from "@/lib/databases/db-types";
 import { IconSymbol } from "../ui/IconSymbol";
+import { useThemeColor } from "@/hooks/useThemeColor";
 
 interface ExerciseTypeListItemProps {
     exercise: ExerciseType;
@@ -16,23 +17,44 @@ export const ExerciseTypeListItem: React.FC<ExerciseTypeListItemProps> = ({
     isSelected,
     onHelp,
 }) => {
+    const backgroundColor = useThemeColor({ light: "#fff", dark: "#1c1c1e" }, "background");
+    const textColor = useThemeColor({ light: "#000", dark: "#fff" }, "text");
+    const borderColor = useThemeColor({ light: "#ccc", dark: "#444" }, "background");
+    const helpBg = useThemeColor({ light: "#eee", dark: "#333" }, "secondary");
+    const selectedBg = useThemeColor({ light: "#d6e4ff", dark: "#2e3b55" }, "secondary"); // more subtle
+
     return (
         <TouchableOpacity
-            style={[styles.container, isSelected && styles.selected]}
+            style={{
+                flexDirection: "row",
+                alignItems: "center",
+                padding: 12,
+                borderBottomWidth: 0.5,
+                borderColor,
+                backgroundColor: isSelected ? selectedBg : backgroundColor,
+            }}
             onPress={onSelect}
+            activeOpacity={0.7}
         >
-            {/* <Image source={{ uri: exercise.imageUrl }} style={styles.image} /> */}
-            <View style={styles.info}>
-                <Text style={styles.name}>{exercise.name}</Text>
-                <Text style={styles.category}>
+            <View style={{ flex: 1 }}>
+                <Text style={{ fontWeight: "600", color: textColor }}>{exercise.name}</Text>
+                <Text style={{ color: textColor }}>
                     {capitalize(exercise.primaryMuscles.join(", "))}
                 </Text>
             </View>
 
             {isSelected ? (
-                <IconSymbol name="checkmark" size={15} color="#4caf50" style={styles.check} />
+                <IconSymbol name="checkmark" size={15} color="#4caf50" style={{ marginRight: 3 }} />
             ) : (
-                <TouchableOpacity onPress={onHelp} style={[styles.helpIcon]}>
+                <TouchableOpacity
+                    onPress={onHelp}
+                    style={{
+                        marginLeft: "auto",
+                        padding: 2,
+                        borderRadius: 10,
+                        backgroundColor: helpBg,
+                    }}
+                >
                     <IconSymbol name="info" size={15} color="#888" />
                 </TouchableOpacity>
             )}
@@ -43,37 +65,3 @@ export const ExerciseTypeListItem: React.FC<ExerciseTypeListItemProps> = ({
 function capitalize(str: string) {
     return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flexDirection: "row",
-        alignItems: "center",
-        padding: 12,
-        borderBottomWidth: 0.5,
-        borderColor: "#444",
-    },
-    helpIcon: {
-        marginLeft: "auto",
-        padding: 2,
-        borderRadius: 10,
-        backgroundColor: "#ffffff",
-    },
-    selected: {
-        backgroundColor: "#e0e0ff",
-    },
-    image: {
-        width: 40,
-        height: 40,
-        marginRight: 12,
-    },
-    info: {
-        flex: 1,
-    },
-    name: {
-        fontWeight: "600",
-    },
-    category: {},
-    check: {
-        marginRight: 3,
-    },
-});
