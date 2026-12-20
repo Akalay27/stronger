@@ -3,36 +3,48 @@
  * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
  */
 
-const tintColorLight = "#4052D6";
+const tintColorLight = "#2563EB";
 const tintColorDark = "#fff";
 
 export const Colors = {
     light: {
         background: "#fff",
+        surface: "#F3F4F6",
+        card: "#fff",
+        cardBorder: "#E5E7EB",
+        row: "#F6F7F9",
+        rowDone: "#E7F6EC",
+        accentSoft: "#EAF1FE",
         secondaryBackground: "#F2F2F2",
         error: "#d85947",
         icon: "#687076",
         info: "#788B9B",
         okay: "#34C759",
-        primary: "#32ADE6",
+        primary: "#2563EB",
         secondary: "#AF52DE",
         tabIconDefault: "#687076",
         tabIconSelected: tintColorLight,
-        text: "#000000",
+        text: "#111827",
         secondaryText: "#333",
-        tertiaryText: "#888",
+        tertiaryText: "#6B7280",
         tint: tintColorLight,
         warning: "#FFDF99",
     },
 
     dark: {
         background: "#151718",
+        surface: "#0F1011",
+        card: "#1C1C1E",
+        cardBorder: "#2C2C2E",
+        row: "#26272A",
+        rowDone: "#173A24",
+        accentSoft: "#1D2A45",
         secondaryBackground: "#1C1C1E",
         error: "#d85947",
         icon: "#9BA1A6",
         info: "#788B9B",
         okay: "#34C759",
-        primary: "#32ADE6",
+        primary: "#3B82F6",
         secondary: "#AF52DE",
         tabIconDefault: "#9BA1A6",
         tabIconSelected: tintColorDark,

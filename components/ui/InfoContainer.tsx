@@ -28,6 +28,9 @@ export function InfoContainer({
     titleText,
 }: InfoContainerProps & PropsWithChildren) {
     const color = useThemeColor({ light: "", dark: "" }, "secondaryText");
+    const card = useThemeColor({}, "card");
+    const textColor = useThemeColor({}, "text");
+    const cardBorder = useThemeColor({}, "cardBorder");
 
     return (
         <PrimaryContainer
@@ -38,23 +41,27 @@ export function InfoContainer({
                     flex: 1,
                     flexDirection: "row",
                     justifyContent: "space-between",
-                    padding: 10,
-                    paddingLeft: 10,
+                    alignSelf: "stretch",
+                    alignContent: "flex-start",
+                    backgroundColor: card,
+                    borderColor: cardBorder,
+                    padding: 16,
                 },
                 style,
             ]}
         >
             <View
                 style={{
-                    alignItems: "flex-start",
+                    alignItems: "center",
                     flexDirection: "row",
+                    width: "100%",
                 }}
             >
                 <ContainerTitle
-                    gradientLeft={"text"}
-                    gradientRight={"text"}
+                    gradientLeft={textColor}
+                    gradientRight={textColor}
                     style={{
-                        fontSize: 20,
+                        fontSize: 18,
                         fontWeight: "700",
 
                         textAlign: "left",

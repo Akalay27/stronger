@@ -46,8 +46,8 @@ const styles = StyleSheet.create({
     container: {
         alignSelf: "flex-start",
 
-        borderRadius: 10,
-        borderWidth: 3,
+        borderRadius: 16,
+        borderWidth: 1,
 
         flexDirection: "row",
         flexWrap: "wrap",

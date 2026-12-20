@@ -1,3 +1,4 @@
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { PropsWithChildren } from "react";
 import { StyleSheet, Text, type TextProps, TouchableOpacity, ViewStyle } from "react-native";
 
@@ -22,17 +23,13 @@ export function MoreInfoButton({
 
     return (
         <TouchableOpacity onPress={onPress} style={[styles.container, style as ViewStyle]}>
-            <Text style={[{ color: color }, styles.text]}>...</Text>
+            <MaterialIcons name="more-horiz" size={22} color="#9CA3AF" />
         </TouchableOpacity>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
-
-        includeFontPadding: false,
-
         marginLeft: "auto",
 
         overflow: "visible",

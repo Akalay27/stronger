@@ -28,27 +28,19 @@ export function Title({ style, lightColor, darkColor, type = "h1", ...rest }: Ti
 
 const styles = StyleSheet.create({
     border: {
-        borderBottomColor: "#dddddd",
-        borderBottomWidth: 1,
+        letterSpacing: -0.4,
     },
     h1: {
         fontSize: 34,
         fontWeight: "800",
 
-        paddingBottom: 10,
-        paddingLeft: 15,
+        paddingLeft: 20,
     },
     h2: {
         fontSize: 17,
         fontWeight: "600",
 
-        marginLeft: "auto",
-        marginRight: "auto",
-
-        paddingBottom: 2,
-        paddingLeft: 5,
-
-        width: "98%",
+        paddingLeft: 20,
     },
     h3: {
         fontSize: 12,

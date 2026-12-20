@@ -23,7 +23,7 @@ export default function TabLayout() {
                         // Use a transparent background on iOS to show the blur effect
                         position: "absolute",
                     },
-                    default: {},
+                    default: { height: 64, paddingTop: 6, paddingBottom: 8 },
                 }),
             }}
         >

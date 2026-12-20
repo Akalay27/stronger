@@ -1,44 +1,36 @@
-import { PropsWithChildren } from "react";
-import { type TextProps } from "react-native";
-
+import { StyleSheet, type TextProps, TouchableOpacity, ViewStyle } from "react-native";
+import { ThemedText } from "@/components/ThemedText";
+import { IconSymbol } from "@/components/ui/IconSymbol";
 import { useThemeColor } from "@/hooks/useThemeColor";
 
-import { Break } from "@/components/Break";
-import { ContainerTitle } from "@/components/ContainerTitle";
-import { PrimaryContainer } from "@/components/PrimaryContainer";
-import { VerticalSpacer } from "@/components/VerticalSpacer";
-
-import { IconSymbol, IconSymbolName } from "@/components/ui/IconSymbol";
-
-export type StartButtonProps = TextProps & {
-    titleText?: string;
-    icon?: IconSymbolName;
-};
-
 export function AddButton({
-    titleText = "Start",
-    icon = "arrow.right",
+    titleText = "Add",
+    showIcon = true,
     onPress,
     style,
-}: StartButtonProps & PropsWithChildren) {
-    const color = useThemeColor({ light: "", dark: "" }, "secondaryText");
-
+}: TextProps & { titleText?: string; showIcon?: boolean }) {
+    const accentSoft = useThemeColor({}, "accentSoft");
+    const primary = useThemeColor({}, "primary");
     return (
-        <PrimaryContainer
-            mainColor={"primary"}
+        <TouchableOpacity
             onPress={onPress}
-            style={{
-                margin: 10,
-                flex: 1,
-                justifyContent: "center",
-            }}
+            style={[styles.button, { backgroundColor: accentSoft }, style as ViewStyle]}
         >
-            <ContainerTitle gradientLeft={"#23BECF"} gradientRight={"#3535E2"}>
-                {titleText}
-            </ContainerTitle>
-            <VerticalSpacer gap={20} />
-            <Break />
-            {/* <IconSymbol color={color} name={icon} size={40} /> */}
-        </PrimaryContainer>
+            {showIcon && <IconSymbol name="plus" size={20} color={primary} />}
+            <ThemedText style={[styles.text, { color: primary }]}>{titleText}</ThemedText>
+        </TouchableOpacity>
     );
 }
+
+const styles = StyleSheet.create({
+    button: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 4,
+        marginTop: 4,
+        paddingVertical: 8,
+        borderRadius: 10,
+    },
+    text: { fontSize: 15, fontWeight: "600" },
+});

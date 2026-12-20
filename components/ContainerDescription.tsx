@@ -25,6 +25,7 @@ export function ContainerDescription({
                     color: color,
                 },
                 styles.text,
+                style,
             ]}
         >
             {children}
@@ -34,8 +35,8 @@ export function ContainerDescription({
 
 const styles = StyleSheet.create({
     text: {
-        fontSize: 13,
-        fontWeight: "500",
+        fontSize: 14,
+        fontWeight: "400",
 
         lineHeight: 20,
 

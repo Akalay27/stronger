@@ -39,6 +39,7 @@ import { IconSymbol } from "@/components/ui/IconSymbol";
 import { StartButton } from "@/components/ui/StartButton";
 import { AddButton } from "@/components/workout/AddButton";
 import { SmallButton } from "@/components/workout/SmallButton";
+import { useThemeColor } from "@/hooks/useThemeColor";
 
 export type ExerciseWithSetsAndTypeName = Exercise & {
     sets: WorkoutSet[];
@@ -53,6 +54,8 @@ export default function ActiveWorkoutScreen() {
     const [helpInstructionsVisible, setHelpInstructionsVisible] = useState(false);
     const [helpModalExercise, setHelpModalExercise] = useState<ExerciseType | null>(null);
     const elapsedTime = useElapsedTime(workout?.start_time ?? 0);
+    const surface = useThemeColor({}, "surface");
+    const cardBorder = useThemeColor({}, "cardBorder");
 
     // State for reordering exercises
     const [reorderMode, setReorderMode] = useState(false);
@@ -344,7 +347,7 @@ export default function ActiveWorkoutScreen() {
 
     return (
         <KeyboardAvoidingView
-            style={styles.container}
+            style={[styles.container, { backgroundColor: surface }]}
             behavior={Platform.OS === "ios" ? "padding" : "height"}
             keyboardVerticalOffset={100}
         >
@@ -358,8 +361,9 @@ export default function ActiveWorkoutScreen() {
             />
 
             {!workout?.is_template && (
-                <ThemedView style={styles.workoutInfo}>
-                    <ThemedText>{elapsedTime}</ThemedText>
+                <ThemedView style={[styles.workoutInfo, { borderBottomColor: cardBorder }]}>
+                    <IconSymbol name="clock.fill" size={20} color="#6B7280" />
+                    <ThemedText style={styles.timer}>{elapsedTime}</ThemedText>
                 </ThemedView>
             )}
 
@@ -446,8 +450,17 @@ const styles = StyleSheet.create({
         gap: 16,
     },
     workoutInfo: {
-        padding: 16,
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 6,
+        paddingBottom: 14,
         borderBottomWidth: 1,
-        borderBottomColor: "#ccc",
+    },
+    timer: {
+        fontSize: 22,
+        lineHeight: 28,
+        fontWeight: "700",
+        fontVariant: ["tabular-nums"],
     },
 });

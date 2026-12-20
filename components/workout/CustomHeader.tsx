@@ -5,6 +5,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import { router } from "expo-router";
 import { IconSymbol } from "../ui/IconSymbol";
+import { useThemeColor } from "@/hooks/useThemeColor";
 
 interface CustomHeaderProps {
     title: string;
@@ -26,6 +27,7 @@ export const CustomHeader: React.FC<CustomHeaderProps> = ({
     leftButtonDisabled,
 }) => {
     const insets = useSafeAreaInsets();
+    const primary = useThemeColor({}, "primary");
 
     return (
         <ThemedView
@@ -59,8 +61,12 @@ export const CustomHeader: React.FC<CustomHeaderProps> = ({
                 <ThemedText style={styles.title}>{title}</ThemedText>
             </View>
 
-            <View style={styles.sideContainer}>
-                <TouchableOpacity onPress={onEndWorkout} disabled={rightButtonDisabled}>
+            <View style={[styles.sideContainer, { alignItems: "flex-end" }]}>
+                <TouchableOpacity
+                    style={[styles.finish, { backgroundColor: primary }]}
+                    onPress={onEndWorkout}
+                    disabled={rightButtonDisabled}
+                >
                     <ThemedText
                         style={
                             (styles.endText,
@@ -82,16 +88,15 @@ const styles = StyleSheet.create({
         justifyContent: "space-between",
         height: Platform.OS === "ios" ? 90 : 60,
         paddingHorizontal: 16,
-        borderBottomWidth: 1,
-        borderBottomColor: "#ccc",
     },
     backButton: {
         flexDirection: "row",
         alignItems: "center",
     },
     backText: {
-        color: "#1e88e5",
+        color: "#2563EB",
         fontSize: 16,
+        fontWeight: "500",
     },
     titleContainer: {
         flex: 1,
@@ -99,7 +104,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
     },
     sideContainer: {
-        width: 60,
+        width: 76,
         justifyContent: "center",
         // Change this:
         alignItems: "flex-start", // Align to the left within the space
@@ -115,10 +120,15 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
         paddingVertical: 4,
     },
+    finish: {
+        borderRadius: 8,
+        paddingHorizontal: 13,
+        paddingVertical: 5,
+    },
     endText: {
-        color: "#1e88e5",
-        fontSize: 16,
-        textAlign: "right",
+        color: "#fff",
+        fontSize: 15,
+        fontWeight: "600",
     },
     endTextDisabled: {
         color: "#ccc",

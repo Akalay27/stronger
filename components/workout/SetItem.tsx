@@ -5,15 +5,25 @@ import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import { WorkoutSet } from "@/lib/databases/db-types";
+import { useThemeColor } from "@/hooks/useThemeColor";
 
 interface SetItemProps {
     set: WorkoutSet;
     onComplete: (setId: number, completed: boolean) => void;
     onDelete: (setId: number) => void;
     isTemplate?: boolean;
+    number?: number;
 }
 
-export const SetItem: React.FC<SetItemProps> = ({ set, onComplete, onDelete, isTemplate = false }) => {
+export const SetItem: React.FC<SetItemProps> = ({
+    set,
+    onComplete,
+    onDelete,
+    isTemplate = false,
+    number,
+}) => {
+    const row = useThemeColor({}, "row");
+    const rowDone = useThemeColor({}, "rowDone");
     return (
         <Swipeable
             renderRightActions={() => (
@@ -22,7 +32,14 @@ export const SetItem: React.FC<SetItemProps> = ({ set, onComplete, onDelete, isT
                 </TouchableOpacity>
             )}
         >
-            <ThemedView style={styles.setRow}>
+            <ThemedView style={[styles.setRow, { backgroundColor: set.completed ? rowDone : row }]}>
+                <ThemedText style={styles.number}>{number}</ThemedText>
+                <ThemedText style={styles.setText}>
+                    {set.weight} <ThemedText style={styles.unit}>lb</ThemedText>
+                </ThemedText>
+                <ThemedText style={styles.setText}>
+                    {set.reps} <ThemedText style={styles.unit}>reps</ThemedText>
+                </ThemedText>
                 {!isTemplate && (
                     <TouchableOpacity
                         style={styles.checkbox}
@@ -30,14 +47,11 @@ export const SetItem: React.FC<SetItemProps> = ({ set, onComplete, onDelete, isT
                     >
                         <Ionicons
                             name={set.completed ? "checkmark-circle" : "ellipse-outline"}
-                            size={24}
-                            color={set.completed ? "#4CAF50" : "#999"}
+                            size={27}
+                            color={set.completed ? "#16A34A" : "#C3C8D0"}
                         />
                     </TouchableOpacity>
                 )}
-                <ThemedText style={styles.setText}>
-                    {set.weight} lb × {set.reps}
-                </ThemedText>
             </ThemedView>
         </Swipeable>
     );
@@ -48,15 +62,27 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         paddingVertical: 8,
-        borderBottomWidth: 1,
-        borderBottomColor: "#eee",
+        paddingHorizontal: 12,
+        marginBottom: 6,
+        borderRadius: 10,
     },
-    checkbox: {
-        marginRight: 10,
+    number: {
+        width: 34,
+        fontSize: 15,
+        fontWeight: "700",
+        color: "#6B7280",
     },
+    unit: {
+        fontSize: 14,
+        fontWeight: "400",
+        color: "#6B7280",
+    },
+    checkbox: {},
     setText: {
         flex: 1,
-        fontSize: 16,
+        fontSize: 17,
+        fontWeight: "600",
+        fontVariant: ["tabular-nums"],
     },
     deleteSwipe: {
         backgroundColor: "#f44336",

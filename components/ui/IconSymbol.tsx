@@ -16,6 +16,11 @@ const MAPPING = {
     gear: "settings",
     "person.fill": "person",
     plus: "add",
+    person: "person",
+    trash: "delete-outline",
+    info: "info-outline",
+    "chevron.down": "keyboard-arrow-down",
+    "chevron.left": "chevron-left",
     sparkles: "auto-awesome",
     "chevron.up": "keyboard-arrow-up",
 } as Partial<

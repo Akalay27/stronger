@@ -12,6 +12,7 @@ import MaskedView from "@react-native-masked-view/masked-view";
 
 import { Colors } from "@/constants/Colors";
 import { useThemeColor } from "@/hooks/useThemeColor";
+import { useColorScheme } from "@/hooks/useColorScheme";
 
 export type ContainerTitleProps = TextProps & {
     lightColor?: string;
@@ -32,6 +33,7 @@ export function ContainerTitle({
 }: ContainerTitleProps & PropsWithChildren) {
     const color = useThemeColor({ light: lightColor, dark: darkColor }, "text");
     const [textSize, setTextSize] = useState({ width: 0, height: 0 });
+    const scheme = useColorScheme() ?? "light";
 
     const onTextLayout = (e: LayoutChangeEvent) => {
         const { width, height } = e.nativeEvent.layout;
@@ -42,10 +44,8 @@ export function ContainerTitle({
     const gradLeft = () => {
         let finalGradient = gradientLeft;
 
-        if (gradientLeft in Colors.light) {
-            finalGradient = Colors.light[gradientLeft as keyof typeof Colors.light];
-        } else if (gradientLeft in Colors.dark) {
-            finalGradient = Colors.dark[gradientLeft as keyof typeof Colors.dark];
+        if (gradientLeft in Colors[scheme]) {
+            finalGradient = Colors[scheme][gradientLeft as keyof typeof Colors.light];
         }
 
         return finalGradient;
@@ -54,14 +54,25 @@ export function ContainerTitle({
     const gradRight = () => {
         let finalGradient = gradientRight;
 
-        if (gradientRight in Colors.light) {
-            finalGradient = Colors.light[gradientRight as keyof typeof Colors.light];
-        } else if (gradientRight in Colors.dark) {
-            finalGradient = Colors.dark[gradientRight as keyof typeof Colors.dark];
+        if (gradientRight in Colors[scheme]) {
+            finalGradient = Colors[scheme][gradientRight as keyof typeof Colors.light];
         }
 
         return finalGradient;
     };
+
+    // A single-color title needs no gradient mask, so draw it directly
+    if (gradLeft() === gradRight()) {
+        return (
+            <Text
+                ellipsizeMode="tail"
+                numberOfLines={1}
+                style={[styles.text, { color: gradLeft() }, style]}
+            >
+                {children}
+            </Text>
+        );
+    }
 
     if (textSize.width === 0 || textSize.height === 0) {
         // Render hidden text to measure
@@ -89,7 +100,11 @@ export function ContainerTitle({
                         width: (widthOverride != null ? widthOverride : "auto") as DimensionValue,
                     }}
                 >
-                    <Text ellipsizeMode="tail" numberOfLines={1} style={[styles.text, style]}>
+                    <Text
+                        ellipsizeMode="tail"
+                        numberOfLines={1}
+                        style={[styles.text, { color: gradLeft() }, style]}
+                    >
                         {children}
                     </Text>
                 </View>

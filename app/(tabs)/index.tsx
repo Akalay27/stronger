@@ -20,6 +20,7 @@ import { ThemedView } from "@/components/ThemedView";
 import { VerticalSpacer } from "@/components/VerticalSpacer";
 import { GenerateButton } from "@/components/ui/GenerateButton";
 import { InfoContainer } from "@/components/ui/InfoContainer";
+import { IconSymbol } from "@/components/ui/IconSymbol";
 import { StartButton } from "@/components/ui/StartButton";
 import { StyleSheet } from "react-native";
 import { useThemeColor } from "@/hooks/useThemeColor";
@@ -35,7 +36,7 @@ export default function WorkoutsScreen() {
     const [showStartModal, setShowStartModal] = useState(false);
     const [showTemplateModal, setShowTemplateModal] = useState(false);
     const [selectedTemplate, setSelectedTemplate] = useState<WorkoutWithExerciseList | null>(null);
-    const backgroundColor = useThemeColor({ light: "", dark: "" }, "background");
+    const backgroundColor = useThemeColor({}, "surface");
 
     const [templates, setTemplates] = useState<WorkoutWithExerciseList[]>([]);
     // Initialize database and check for active workout
@@ -176,7 +177,7 @@ export default function WorkoutsScreen() {
         <Animated.ScrollView
             style={{
                 backgroundColor: backgroundColor,
-                paddingTop: insets.top + 90,
+                paddingTop: insets.top + 56,
             }}
         >
             <StartExerciseModal
@@ -195,10 +196,29 @@ export default function WorkoutsScreen() {
 
             <VerticalSpacer gap={20} />
             {activeWorkout ? (
-                <ThemedView style={{ paddingLeft: 10, paddingRight: 10 }}>
-                    <PrimaryContainer onPress={handleResumeWorkout}>
-                        <ContainerTitle>Resume Workout</ContainerTitle>
-                        <ContainerDescription>{activeWorkout.name}</ContainerDescription>
+                <ThemedView style={{ paddingHorizontal: 16, backgroundColor: "transparent" }}>
+                    <PrimaryContainer
+                        onPress={handleResumeWorkout}
+                        style={{
+                            alignSelf: "stretch",
+                            alignItems: "center",
+                            flexWrap: "nowrap",
+                            backgroundColor: "#2563EB",
+                        }}
+                    >
+                        <View style={{ flex: 1 }}>
+                            <ContainerTitle
+                                gradientLeft="#ffffff"
+                                gradientRight="#ffffff"
+                                style={{ fontSize: 21, textAlign: "left" }}
+                            >
+                                Resume Workout
+                            </ContainerTitle>
+                            <ContainerDescription style={{ color: "#DBE6FE", fontSize: 15 }}>
+                                {activeWorkout.name}
+                            </ContainerDescription>
+                        </View>
+                        <IconSymbol name="arrow.right" size={26} color="#fff" />
                     </PrimaryContainer>
                 </ThemedView>
             ) : (
@@ -218,11 +238,9 @@ export default function WorkoutsScreen() {
 
             <VerticalSpacer gap={20} />
 
-            <Title type="h2" lightColor="#888888">
-                Stored Templates
-            </Title>
+            <Title type="h2">Stored Templates</Title>
 
-            <VerticalSpacer gap={20} />
+            <VerticalSpacer gap={12} />
 
             <View style={styles.templatesContainer}>
                 {Array.from({ length: Math.ceil(templates.length / 2) }).map((_, rowIndex) => (
@@ -255,7 +273,7 @@ const styles = StyleSheet.create({
     },
 
     templatesContainer: {
-        paddingHorizontal: 10,
+        paddingHorizontal: 16,
     },
     templateRow: {
         flexDirection: "row",

@@ -33,15 +33,17 @@ export function SmallButton({
                 style as ViewStyle,
             ]}
         >
-            <ThemedText type="defaultSemiBold">{titleText}</ThemedText>
+            <ThemedText type="defaultSemiBold" style={{ color: "#fff" }}>
+                {titleText}
+            </ThemedText>
         </TouchableOpacity>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
-        padding: 8,
-        borderRadius: 10,
+        padding: 12,
+        borderRadius: 12,
         alignSelf: "flex-start",
         flexDirection: "row",
         width: "100%",

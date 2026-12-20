@@ -7,6 +7,7 @@ import AddSetForm from "./AddSetForm";
 import { IconSymbol } from "../ui/IconSymbol";
 import { ExerciseWithSetsAndTypeName } from "@/app/active";
 import { AddButton } from "./AddButton";
+import { useThemeColor } from "@/hooks/useThemeColor";
 
 interface ExerciseItemProps {
     exercise: ExerciseWithSetsAndTypeName;
@@ -38,6 +39,8 @@ export const ExerciseItem: React.FC<ExerciseItemProps> = ({
     isLast = false,
 }) => {
     const [addingSet, setAddingSet] = useState(false);
+    const card = useThemeColor({}, "card");
+    const cardBorder = useThemeColor({}, "cardBorder");
 
     const handleAddSet = (weight: string, reps: string) => {
         onAddSet(exercise.id, weight, reps);
@@ -46,9 +49,11 @@ export const ExerciseItem: React.FC<ExerciseItemProps> = ({
 
     return (
         <View style={styles.container}>
-            <ThemedView style={styles.exerciseItem}>
+            <ThemedView
+                style={[styles.exerciseItem, { backgroundColor: card, borderColor: cardBorder }]}
+            >
                 <View style={[styles.exerciseHeader]}>
-                    <View style={{ flexDirection: "row", alignItems: "center" }}>
+                    <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
                         {isReorderMode && (
                             <View style={styles.reorderButtons}>
                                 <TouchableOpacity
@@ -75,18 +80,18 @@ export const ExerciseItem: React.FC<ExerciseItemProps> = ({
                                 </TouchableOpacity>
                             </View>
                         )}
-                        <ThemedText type="subtitle" style={{ flexShrink: 1 }} ellipsizeMode="tail">
+                        <ThemedText style={styles.name} ellipsizeMode="tail">
                             {exercise.type_name}
                         </ThemedText>
                         {!isReorderMode && (
                             <TouchableOpacity onPress={onHelp} style={styles.helpIcon}>
-                                <IconSymbol name="info" size={15} color="#888" />
+                                <IconSymbol name="info" size={18} color="#9CA3AF" />
                             </TouchableOpacity>
                         )}
                     </View>
                     {!isReorderMode && (
                         <TouchableOpacity onPress={() => onDeleteExercise(exercise.id)}>
-                            <IconSymbol name="trash" size={20} color="#e53935" />
+                            <IconSymbol name="trash" size={21} color="#9CA3AF" />
                         </TouchableOpacity>
                     )}
                 </View>
@@ -98,8 +103,9 @@ export const ExerciseItem: React.FC<ExerciseItemProps> = ({
                             <FlatList
                                 data={exercise.sets}
                                 keyExtractor={(set) => set.id.toString()}
-                                renderItem={({ item: set }) => (
+                                renderItem={({ item: set, index }) => (
                                     <SetItem
+                                        number={index + 1}
                                         set={set}
                                         onComplete={onSetCompletion}
                                         onDelete={onDeleteSet}
@@ -137,18 +143,24 @@ export const ExerciseItem: React.FC<ExerciseItemProps> = ({
 const styles = StyleSheet.create({
     container: {
         width: "100%",
-        marginBottom: 16,
+        marginBottom: 14,
     },
     exerciseItem: {
         padding: 16,
-        borderRadius: 8,
+        borderRadius: 16,
         borderWidth: 1,
-        borderColor: "#ddd",
+    },
+    name: {
+        flexShrink: 1,
+        fontSize: 18,
+        fontWeight: "700",
+        letterSpacing: -0.2,
     },
     exerciseHeader: {
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
+        marginBottom: 10,
     },
     reorderHeader: {
         backgroundColor: "#f8f8f8",
@@ -175,7 +187,6 @@ const styles = StyleSheet.create({
         padding: 2,
         marginLeft: 6,
         borderRadius: 10,
-        backgroundColor: "#ffffff",
     },
     addSetButton: {
         marginTop: 8,
